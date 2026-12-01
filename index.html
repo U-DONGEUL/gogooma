@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-2 3. 군고구마 단열 실험실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF3F7;
+  --card:#FFFFFF;
+  --ink:#1E2935;
+  --muted:#1E2935;
+  --line:#D3DCE5;
+  --hot:#D9482B;
+  --amber:#E99A2C;
+  --potato:#7E3352;
+  --cool:#2F6FB5;
+  --good:#2E8653;
+  --display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  /* layout: one task per screen, step bar on top, big touch targets for 1인 1태블릿 */
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:21px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:40px;line-height:1.15}
+h2{font-size:28px;line-height:1.2}
+h3{font-size:22px;line-height:1.25}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 20px 64px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:32px}}
+.muted{color:var(--muted)}
+.small{font-size:19px}
+.btn{border:0;border-radius:14px;padding:14px 22px;min-height:54px;font-family:var(--display);font-size:21px;background:var(--hot);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{background:#B8C2CC;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.blue{background:var(--cool)}
+.btn.green{background:var(--good)}
+.navrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.err{color:var(--hot);font-size:20px;min-height:1.2em}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:18px;background:#E3EAF1;color:var(--ink)}
+.chip.hot{background:#FBE3DC;color:#9A2C15}
+.chip.me{background:var(--potato);color:#fff}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(238,243,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.who{font-family:var(--display);font-size:19px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.step{font-size:13px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.step.done{background:#DCEFE3;border-color:#BFE0CB;color:#1E5E39}
+.step.now{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* start */
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:center}
+.namerow{display:flex;gap:12px;align-items:stretch}
+.namerow .txt{flex:1}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.clsbtns{display:flex;gap:14px}
+.clsbtn{flex:1;min-height:84px;border-radius:16px;border:3px solid var(--line);background:#fff;font-family:var(--display);font-size:30px}
+.clsbtn[aria-pressed="true"]{border-color:var(--hot);background:#FFF1EC;color:var(--hot)}
+.txt{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:20px}
+textarea.txt{min-height:96px;resize:vertical;font-size:21px}
+.txt:focus{border-color:var(--cool);outline:none}
+label.lb{font-family:var(--display);font-size:20px}
+
+/* materials */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}
+.mcard{position:relative;border:3px solid var(--line);border-radius:16px;background:#fff;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:100%}
+.mcard[aria-pressed="true"]{border-color:var(--hot);background:#FFF6F2}
+.mcard .sw{height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.mcard .sw svg{display:block;width:100%;height:100%}
+.mcard .nm{font-family:var(--display);font-size:20px;line-height:1.2}
+.mcard .ds{font-size:18px;color:var(--ink);line-height:1.45}
+.mcard .cost{position:absolute;top:14px;right:14px;background:var(--gold,#F2C14E);background:#F6C445;color:#5A3A00;font-family:var(--display);border-radius:999px;padding:2px 10px;font-size:16px}
+.mcard .cnt{position:absolute;top:14px;left:14px;background:var(--hot);color:#fff;font-family:var(--display);border-radius:999px;padding:2px 10px;font-size:16px}
+.coinbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.coins{display:flex;gap:4px;flex-wrap:wrap}
+.coin{width:24px;height:24px;border-radius:50%;background:#F6C445;border:2px solid #D69E14}
+.coin.used{background:#E3E8ED;border-color:#C6CFD8}
+.stack{display:flex;flex-direction:column;gap:8px}
+.stackrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#FAFBFC}
+.stackrow .sw{width:54px;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);flex:none}
+.stackrow .sw svg{display:block;width:100%;height:100%}
+.stackrow .grow{flex:1}
+.xbtn{border:0;background:#F1D4CC;color:#8A2410;border-radius:10px;min-width:48px;min-height:44px;font-size:16px}
+.reason{display:flex;flex-direction:column;gap:6px}
+.reason .lb2{font-family:var(--display);font-size:18px}
+
+/* design */
+.xsec{background:#F7FAFC;border:1px solid var(--line);border-radius:14px;padding:8px}
+.xsec svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:19px}
+.legend i{display:inline-block;width:18px;height:14px;border-radius:3px;border:1px solid #9AA6B2}
+.pad{width:100%;aspect-ratio:10/7;background:#fff;border:2px dashed var(--line);border-radius:14px;touch-action:none;display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tool{min-width:52px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:19px;padding:0 12px}
+.tool[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%}
+.slider{width:100%;accent-color:var(--hot);height:36px}
+.bignum{font-family:var(--display);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+
+/* run */
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.bench{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 14px;display:grid;grid-template-columns:minmax(190px,1.4fr) minmax(80px,1fr) 26px;gap:10px;align-items:center}
+.bench .bl{display:flex;flex-direction:column;gap:6px}
+.bench h3{font-size:26px;line-height:1.15}
+.bench svg{width:100%;height:100%;max-height:120px;display:block}
+.thermo{align-self:stretch;min-height:70px;max-height:120px;width:24px;margin:0 auto;border-radius:14px;background:#EDF1F5;border:2px solid #C9D3DD;position:relative;overflow:hidden}
+.thermo .fill{position:absolute;left:0;right:0;bottom:0;border-radius:0 0 12px 12px;background:linear-gradient(to top,#2F6FB5,#E99A2C 55%,#D9482B)}
+.tval{font-family:var(--display);font-size:34px;font-variant-numeric:tabular-nums;line-height:1}
+.clock{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
+.chartbox canvas{display:block;width:100%;height:auto}
+
+/* report */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{border-radius:14px;padding:14px;background:#F5F8FB;border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.tile .k{font-family:var(--display);font-size:24px;line-height:1.2}
+.tile .v{font-family:var(--display);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile.main{background:#FFF1EC;border-color:#F3C6B8}
+.tile.main .v{color:var(--hot)}
+.stars{color:#E0A000;font-size:26px;letter-spacing:2px}
+.mlist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.mlist li{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.mlist .sw{width:54px;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.mlist .sw svg{display:block;width:100%;height:100%}
+.mlist b{font-family:var(--display);font-weight:400;font-size:18px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.figs img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.figcap{font-size:18px;text-align:center}
+.rank{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.rank li{display:grid;grid-template-columns:44px 1fr 90px;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:#F7F9FB;border:1px solid var(--line)}
+.rank li.mine{background:#FFF1EC;border-color:#EDB6A5}
+.medal{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:18px;background:#E2E8EE;color:var(--ink)}
+.m1{background:#F6C445;color:#5A3A00}.m2{background:#CBD3DB}.m3{background:#E3A877;color:#4A2608}
+.rank .bar{height:10px;border-radius:6px;background:#E2E8EE;overflow:hidden;margin-top:4px}
+.rank .bar i{display:block;height:100%;background:var(--amber)}
+.rank li.mine .bar i{background:var(--hot)}
+.rank .tv{font-family:var(--display);font-size:22px;text-align:right;font-variant-numeric:tabular-nums}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.cmp .arrow{font-family:var(--display);font-size:30px;color:var(--muted)}
+.diff{font-family:var(--display);font-size:24px}
+.outimg{max-width:100%;border:1px solid var(--line);border-radius:12px;display:block;margin:0 auto;-webkit-touch-callout:default}
+.acts{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px;font-family:var(--display);font-size:27px;line-height:1.3}
+.mission{font-family:var(--display);font-size:32px;color:var(--hot)}
+.actgrp{display:flex;flex-direction:column;gap:8px}
+.actlb{display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;border-radius:10px;padding:4px 14px 2px;font-size:22px}
+.acts{list-style:none;padding-left:0 !important;counter-reset:act}
+.acts li{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
+.acts li::before{content:attr(data-n);color:var(--hot);text-align:right;padding-right:.5em}
+.acts li::marker{color:var(--hot)}
+@media (max-width:760px){.acts{font-size:26px}}
+.btn.big{width:100%;min-height:78px;font-size:28px}
+.memo{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F7FAFC}
+.memo svg,.memo img{display:block;width:100%;height:auto}
+.memo canvas,.memo img.ov{position:absolute;inset:0;width:100%;height:100%}
+.memo canvas{touch-action:none;cursor:crosshair}
+.heat{background:#FFF4EF;border:1px solid #F3C6B8;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.heat ul{margin:0;padding-left:1.2em}
+.matlayout{display:grid;grid-template-columns:minmax(320px,.85fr) 1.15fr;gap:20px;align-items:start}
+.picks{display:flex;flex-direction:column;gap:20px;min-width:0}
+.preview{max-height:100%;overflow-y:auto}
+.preview > *{flex-shrink:0}
+body.fit .preview{padding:16px;gap:10px}
+body.fit .preview .plist{gap:2px}
+body.fit .preview .plist li{padding-bottom:4px}
+body.fit .preview .memo{width:min(100%, calc((100dvh - 470px) * 1.27));margin:0 auto}
+body.fit .matlayout{grid-template-rows:100%;align-items:stretch}
+body.fit .preview{align-self:start}
+body.fit .picks{height:100%;overflow-y:auto;padding-right:6px;padding-bottom:40vh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.fit .wrap{padding-bottom:16px}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plist li{display:grid;grid-template-columns:120px 1fr;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:19px}
+.plist b{font-weight:700}
+.plist li.coinrow{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.plist li.coinrow > span:first-child{width:auto}
+.coinrow .coins{flex-wrap:nowrap;gap:3px}
+.coinrow .coin{width:18px;height:18px;border-width:2px;flex:none}
+.toperr{color:var(--hot);font-family:var(--display);font-size:22px}
+@media (max-width:860px){.matlayout{grid-template-columns:1fr}.preview{position:static}}
+.designgrid{align-items:stretch}
+textarea.txt.desc{flex:1;min-height:260px}
+.fitpage{display:flex;flex-direction:column;gap:16px}
+body.fit .fitpage .grow{flex:1;min-height:0}
+body.fit .designgrid > .card{min-height:0}
+body.fit .pic svg{width:100%;height:100%}
+body.fit textarea.txt.desc{min-height:0;resize:none}
+.predrow{display:grid;grid-template-columns:auto auto 1fr auto;gap:20px;align-items:center;padding:14px 20px}
+@media (max-width:760px){.predrow{grid-template-columns:1fr auto}.predrow .slider{grid-column:1 / -1}}
+.runmain{display:grid;grid-template-columns:minmax(350px,.8fr) 1.6fr;gap:16px}
+@media (max-width:860px){.runmain{grid-template-columns:1fr}}
+.benches{display:flex;flex-direction:column;gap:12px;min-height:0}
+body.fit .benches .bench{flex:1;min-height:0}
+body.fit .fitbox{position:relative;min-height:0}
+body.fit .fitbox canvas{position:absolute;left:8px;top:8px}
+.ptitle{display:flex;align-items:center;gap:14px;font-size:36px;line-height:1.1}
+.ptitle .idx{background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px 4px;font-size:24px;letter-spacing:.02em}
+.toperr{white-space:nowrap}
+.mlist{display:grid !important;grid-template-columns:1fr 1fr;column-gap:18px}
+.grade{border-radius:14px;padding:12px 16px;background:#F5F8FB;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.grade ul{margin:0;padding-left:1.2em}
+.grade .ok{color:#1F5FAE}
+.grade .no{color:#C63A22}
+.rank li{grid-template-columns:38px minmax(220px,1.3fr) 1fr 84px !important;padding:5px 10px !important;gap:12px !important}
+.rank .medal{width:30px;height:30px;font-size:16px}
+.rank .bar{margin-top:0 !important}
+.rank .tv{font-size:20px !important}
+@media (max-width:760px){.rank li{grid-template-columns:34px 1fr 74px !important}.rank .bar{display:none}}
+.grade.big{font-size:23px;gap:12px;padding:18px 20px}
+.grade.big b{font-size:24px}
+.grade.big .stars{font-size:30px}
+.grade.big ul{display:flex;flex-direction:column;gap:10px}
+.biglist{margin:0;padding-left:1.3em;font-size:26px;line-height:1.45;display:flex;flex-direction:column;gap:8px}
+.biglist.no li{color:#C63A22}
+.lead{font-size:24px;line-height:1.5}
+.challenge{background:#EAF2FC;border:2px solid #9DC0EA;border-radius:16px;padding:18px 20px;font-size:24px;line-height:1.5;color:#1F4E8C}
+.idrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.idrow #cl{width:96px;text-align:center;font-size:28px}
+.idrow #nm{flex:1;min-width:180px;font-size:28px}
+.idlb{font-family:var(--display);font-size:30px}
+.idrow #cl + .idlb{margin-right:18px}
+label.lb.predlb{font-size:36px;line-height:1.1}
+.rank li.ref{background:#EEF4FC;border-color:#BCD3EE}
+.rank li.ref .bar i{background:#4D82C4}
+textarea#why,textarea#chg{min-height:190px;resize:none;overflow:hidden}
+.savehow{background:#FFF4C9;border:3px solid #E9B10E;border-radius:18px;padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.savestep{font-family:var(--display);font-size:30px;line-height:1.35;display:flex;align-items:center;gap:14px}
+.savestep b{color:var(--hot);font-weight:400}
+.savestep .sn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font-size:26px}
+textarea#feel{min-height:120px}
+.notice{background:#E8F1FB;border:1px solid #C2D8F0;border-radius:14px;padding:14px 16px}
+.modal{position:fixed;inset:0;background:rgba(20,28,36,.45);display:grid;place-items:center;z-index:20;padding:20px}
+.modal .card{max-width:440px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="wrap" id="app"></main>
+<div id="modal"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 실험 조건 ---------- */
+const T0 = 85;      // 갓 구운 군고구마 온도
+const TA = 18;      // 교실 온도
+const DUR = 30;     // 실험 시간(분)
+const TAU_BARE = 25;
+const BUDGET = 12;
+
+const METAL_FB = "쇠는 열이 잘 이동하는 물질이라서 단열에 도움이 되지 않았어요.";
+const CONTAINERS = [
+  {id:"paper",   name:"종이 상자",     cost:1, R:0.5,  desc:"가볍고 구하기 쉬워요. 종이 한 겹이에요."},
+  {id:"plastic", name:"플라스틱 통",   cost:2, R:0.3,  desc:"단단하고 물이 새지 않아요.", fb:"얇은 플라스틱 한 겹이라 열의 이동을 거의 막지 못했어요."},
+  {id:"glass",   name:"유리 그릇",     cost:2, R:0.15, desc:"투명하고 단단해요.", fb:"유리는 공기층이 없어서 열이 쉽게 빠져나갔어요."},
+  {id:"metal",   name:"쇠 통(깡통)",   cost:2, R:0.02, desc:"튼튼해요. 만지면 차갑게 느껴져요.", fb:METAL_FB},
+  {id:"styro",   name:"스티로폼 상자", cost:5, R:2.5,  desc:"작은 알갱이 속에 공기가 가득 들어 있어요."}
+];
+const LAYERS = [
+  {id:"styroplate", name:"스티로폼 판",    cost:4, R:2.0,  desc:"가볍고, 알갱이 사이사이에 공기가 들어 있어요."},
+  {id:"cotton",     name:"솜",             cost:3, R:1.6,  desc:"푹신푹신하고 사이에 공기가 많아요."},
+  {id:"felt",       name:"털 천(펠트)",    cost:3, R:1.3,  desc:"겨울옷처럼 보송보송해요."},
+  {id:"bubble",     name:"뽁뽁이(에어캡)", cost:3, R:1.2,  desc:"비닐 방울 속에 공기가 갇혀 있어요."},
+  {id:"cardboard",  name:"이중 골판지",    cost:2, R:0.9,  desc:"종이 사이에 물결 모양 공간이 있어요."},
+  {id:"newspaper",  name:"구긴 신문지",    cost:1, R:0.7,  desc:"구기면 종이 사이에 틈이 생겨요."},
+  {id:"a4",         name:"종이 한 장",     cost:1, R:0.08, desc:"매끈한 A4 종이 한 장이에요.", fb:"종이 한 장은 너무 얇아서 열의 이동을 거의 막지 못했어요."},
+  {id:"vinyl",      name:"비닐봉지",       cost:1, R:0.1,  desc:"얇은 비닐 한 장이에요.", fb:"얇은 비닐 한 겹이라 열의 이동을 거의 막지 못했어요."},
+  {id:"foil",       name:"알루미늄 호일",  cost:2, R:0.55, desc:"얇고 반짝여요. 금속으로 만들었어요.", okfb:"반짝이는 면이 열을 반사해서 열의 이동을 조금 막았어요."},
+  {id:"metalplate", name:"얇은 쇠판",      cost:2, R:0.02, desc:"단단한 금속판이에요.", fb:METAL_FB}
+];
+const INNERS = [
+  {id:"towel",    name:"마른 수건",     cost:2, R:0.9,  desc:"두툼한 천이에요. 실 고리 사이에 공기가 있어요."},
+  {id:"wettowel", name:"젖은 수건",     cost:1, R:0.0,  desc:"물에 적신 수건이에요.", fb:"젖은 수건은 공기 대신 물이 차 있어서 열이 잘 빠져나갔어요."},
+  {id:"inews",    name:"신문지",        cost:1, R:0.6,  desc:"얇은 종이를 여러 장 겹쳐 감쌀 수 있어요."},
+  {id:"ifoil",    name:"알루미늄 호일", cost:2, R:0.55, desc:"고구마를 꼭 감쌀 수 있어요. 금속이에요.", okfb:"반짝이는 면이 열을 반사해서 열의 이동을 조금 막았어요."},
+  {id:"wrap",     name:"비닐 랩",       cost:1, R:0.1,  desc:"얇고 투명한 비닐이에요.", fb:"얇은 비닐 한 겹이라 열의 이동을 거의 막지 못했어요."}
+];
+const MAXINNER = 2;
+const LIDS = [
+  {id:"none", name:"뚜껑 없음",            cost:0, leak:0.35, desc:"위쪽이 뚫려 있어요."},
+  {id:"lid",  name:"뚜껑 덮기",            cost:0, leak:0.10, desc:"뚜껑을 덮지만 가장자리에 틈이 있어요."},
+  {id:"seal", name:"뚜껑 + 틈새 막기",     cost:1, leak:0.03, desc:"뚜껑을 덮고 테이프로 틈을 꼼꼼히 막아요."}
+];
+const MAXLAYERS = 3;
+const byId = {};
+CONTAINERS.concat(LAYERS, INNERS, LIDS).forEach(m => byId[m.id] = m);
+
+/* ---------- 열 이동 모형 ---------- */
+// 장치가 열을 내보내는 정도(G): 벽을 통한 열 이동 + 틈으로 빠져나가는 열. 그냥 둔 고구마 = 1
+function tauOf(cfg){
+  if(!cfg || !cfg.container) return TAU_BARE;
+  let R = byId[cfg.container].R;
+  (cfg.layers||[]).forEach(id => R += byId[id].R);
+  (cfg.inner||[]).forEach(id => R += byId[id].R);
+  const leak = cfg.lid ? byId[cfg.lid].leak : 0.35;
+  const G = Math.min(1, 1/(1+R) + leak);
+  return TAU_BARE / G;
+}
+function tempAt(tau, t){ return TA + (T0-TA)*Math.exp(-t/tau); }
+function finalOf(tau){ return Math.round(tempAt(tau, DUR)*10)/10; }
+function keptOf(temp){ return (temp-TA)/(T0-TA); }
+function costOf(tr){
+  let c = 0;
+  if(tr.container) c += byId[tr.container].cost;
+  tr.layers.forEach(id => c += byId[id].cost);
+  (tr.inner||[]).forEach(id => c += byId[id].cost);
+  if(tr.lid) c += byId[tr.lid].cost;
+  return c;
+}
+// 단열 등급: 코인 12개를 모두 쓴 장치들 사이에서의 위치로 매김
+// 상위 10% ★5, 상위 25% ★4, 상위 50% ★3, 상위 90% ★2, 그 아래 ★1
+function starsOf(temp){
+  const st = bestDevice(), t = Math.round(temp*10)/10;
+  if(t >= st.q[0]) return 5; if(t >= st.q[1]) return 4; if(t >= st.q[2]) return 3; if(t >= st.q[3]) return 2; return 1;
+}
+// 코인 12개를 모두 쓴 장치 중 상위 몇 %인지
+function topPct(temp){
+  const f = bestDevice().full, t = Math.round(temp*10)/10;
+  let better = 0; for(const x of f){ if(x > t) better++; else break; }
+  return Math.max(1, Math.ceil((better + 1) / f.length * 100));
+}
+const TITLES = {5:"단열 박사", 4:"단열 고수", 3:"단열 탐험가", 2:"단열 새싹", 1:"열이 술술 새요"};
+function starStr(n){ return "★★★★★".slice(0,n) + "☆☆☆☆☆".slice(0,5-n); }
+
+/* ---------- 상태 ---------- */
+const KEY = "insul-lab-v2";
+function newTrial(){ return {container:null, inner:[], layers:[], lid:null, reasons:{}, why:"", changes:"", desc:"", drawing:null, predict:50, done:false}; }
+function fresh(){ return {cls:null, name:"", step:"start", ti:0, trials:[newTrial(), newTrial()], feel:"", started:false}; }
+let S = fresh();
+let saved = null;
+try { const raw = localStorage.getItem(KEY); if(raw) saved = JSON.parse(raw); } catch(e){}
+try {
+  const t = +localStorage.getItem(KEY + "-auto"); localStorage.removeItem(KEY + "-auto");
+  if(saved && t && Date.now() - t < 15000){ S = normalize(saved); saved = null; }
+} catch(e){}
+// 예전 버전에서 저장된 기록도 빠진 항목을 채워서 불러오기
+function normalize(o){
+  const st = Object.assign(fresh(), o || {});
+  st.trials = [0,1].map(i => {
+    const t = Object.assign(newTrial(), (o && o.trials && o.trials[i]) || {});
+    ["inner","layers"].forEach(k => { if(!Array.isArray(t[k])) t[k] = []; });
+    if(!t.reasons || typeof t.reasons !== "object") t.reasons = {};
+    ["changes","desc","why"].forEach(k => { if(typeof t[k] !== "string") t[k] = ""; });
+    return t;
+  });
+  if(st.step === "design") st.step = "mat";
+  if(!["start","intro","intro2","mat","run","report1","final"].includes(st.step)) st.step = "start";
+  return st;
+}
+let saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 200);
+}
+
+/* ---------- 도우미 ---------- */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmt(t){ return t.toFixed(1); }
+function trial(){ return S.trials[S.ti]; }
+function today(){ const d=new Date(); return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일"; }
+
+/* ---------- 재료 무늬 (SVG) ---------- */
+const FILL = {
+  paper:"#D8B98A", plastic:"#CDE5F2", metal:"#A9B2BC", styro:"#F6F6F1", styroplate:"#F2F2EA",
+  cotton:"#FFFFFF", felt:"#C4514C", bubble:"#E5F4FA", cardboard:"#C69A60", newspaper:"#EAE8E0",
+  foil:"#D9DEE3", metalplate:"#9AA4AE", towel:"#F3E3C3", ifoil:"#D9DEE3", inews:"#EAE8E0", wrap:"#E3F2F7", glass:"#DDF0F4", a4:"#FFFFFF", vinyl:"#EEF1F3", wettowel:"#B9CFE0"
+};
+function patDefs(p){
+  return `<defs>
+  <pattern id="${p}paper" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#D8B98A"/><path d="M0 8h16" stroke="#C7A574" stroke-width="1"/></pattern>
+  <pattern id="${p}plastic" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#CDE5F2"/><path d="M2 18 L18 2" stroke="#E9F5FB" stroke-width="3"/></pattern>
+  <linearGradient id="${p}metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C96A1"/><stop offset=".5" stop-color="#D3D9DF"/><stop offset="1" stop-color="#8C96A1"/></linearGradient>
+  <linearGradient id="${p}metalplate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7F8994"/><stop offset=".5" stop-color="#C3CAD1"/><stop offset="1" stop-color="#7F8994"/></linearGradient>
+  <pattern id="${p}styro" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#F6F6F1"/><circle cx="3" cy="3" r="2.4" fill="#E3E3D9"/><circle cx="9" cy="9" r="2.4" fill="#E3E3D9"/></pattern>
+  <pattern id="${p}styroplate" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#F2F2EA"/><circle cx="5" cy="5" r="2.6" fill="#DEDED2"/></pattern>
+  <pattern id="${p}cotton" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#FFFFFF"/><circle cx="6" cy="9" r="5" fill="#EEF0F4"/><circle cx="16" cy="6" r="4" fill="#EEF0F4"/><circle cx="18" cy="14" r="3.5" fill="#EEF0F4"/></pattern>
+  <pattern id="${p}felt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#C4514C"/><path d="M0 8 L8 0" stroke="#A9403C" stroke-width="1.6"/></pattern>
+  <pattern id="${p}bubble" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#E5F4FA"/><circle cx="7" cy="7" r="4.6" fill="#F7FCFE" stroke="#8FC6DD" stroke-width="1.4"/></pattern>
+  <pattern id="${p}cardboard" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#C69A60"/><path d="M0 5 Q4 0 8 5 T16 5" fill="none" stroke="#9F7740" stroke-width="1.6"/></pattern>
+  <pattern id="${p}newspaper" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#EAE8E0"/><path d="M1 3h10M1 7h15" stroke="#A9A69C" stroke-width="1.2"/></pattern>
+  <linearGradient id="${p}foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9C0C8"/><stop offset=".35" stop-color="#F5F7F9"/><stop offset=".6" stop-color="#C4CBD2"/><stop offset="1" stop-color="#EEF1F4"/></linearGradient>
+  <pattern id="${p}towel" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#F3E3C3"/><circle cx="6" cy="6" r="3" fill="none" stroke="#D8C094" stroke-width="1.5"/></pattern>
+  <linearGradient id="${p}ifoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9C0C8"/><stop offset=".35" stop-color="#F5F7F9"/><stop offset=".6" stop-color="#C4CBD2"/><stop offset="1" stop-color="#EEF1F4"/></linearGradient>
+  <pattern id="${p}inews" width="18" height="10" patternUnits="userSpaceOnUse"><rect width="18" height="10" fill="#EAE8E0"/><path d="M1 3h10M1 7h15" stroke="#A9A69C" stroke-width="1.2"/></pattern>
+  <linearGradient id="${p}glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE9EF"/><stop offset=".45" stop-color="#F2FAFC"/><stop offset="1" stop-color="#C3E1E8"/></linearGradient>
+  <pattern id="${p}a4" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#FFFFFF"/><path d="M0 19.5h20" stroke="#E4E7EB" stroke-width="1"/></pattern>
+  <pattern id="${p}vinyl" width="26" height="18" patternUnits="userSpaceOnUse"><rect width="26" height="18" fill="#EEF1F3"/><path d="M2 14 L12 4 L20 12" fill="none" stroke="#D3D9DF" stroke-width="1.4"/></pattern>
+  <pattern id="${p}wettowel" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#B9CFE0"/><circle cx="6" cy="6" r="3" fill="none" stroke="#8FAECA" stroke-width="1.5"/><circle cx="2" cy="2" r="1.2" fill="#5D8FC2"/></pattern>
+  <pattern id="${p}wrap" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#E3F2F7" fill-opacity=".85"/><path d="M2 18 L18 2" stroke="#FFFFFF" stroke-width="2.5"/></pattern>
+  </defs>`;
+}
+let uid = 0;
+function swatchSVG(id){
+  const p = "s"+(uid++)+"_";
+  return `<svg viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true">${patDefs(p)}<rect width="120" height="64" fill="url(#${p}${id})"/></svg>`;
+}
+function potatoPath(cx, cy, s){
+  // 군고구마 모양
+  return `<g transform="translate(${cx} ${cy}) rotate(-10) scale(${s})">
+    <path d="M-62 4 C-60 -22 -20 -30 14 -27 C44 -24 66 -12 66 2 C66 18 40 30 6 30 C-30 30 -64 26 -62 4 Z" fill="#7E3352"/>
+    <path d="M-40 -6 C-20 -16 10 -18 38 -10" stroke="#A04B6D" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="-20" cy="10" r="3" fill="#5E2238"/><circle cx="22" cy="4" r="2.5" fill="#5E2238"/><circle cx="40" cy="14" r="2" fill="#5E2238"/>
+    <path d="M66 2 C74 0 80 -4 84 -8" stroke="#5E2238" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+// 장치 단면도: 통(안쪽) → 감싸는 재료(바깥쪽) 순서, 위에 뚜껑
+function wallGOf(cfg){
+  if(!cfg.container) return 1;
+  let R = byId[cfg.container].R; cfg.layers.forEach(id => R += byId[id].R);
+  (cfg.inner||[]).forEach(id => R += byId[id].R);
+  return 1/(1+R);
+}
+function heatNotes(tr){
+  const n = [];
+  if(tr.lid === "none") n.push({ok:false, t:"뚜껑이 없어서 뚫린 위쪽으로 열이 많이 빠져나갔어요."});
+  else if(tr.lid === "lid") n.push({ok:false, t:"뚜껑 가장자리 틈으로 열이 조금씩 빠져나갔어요."});
+  else n.push({ok:true, t:"뚜껑 틈을 막아서 위쪽으로 열이 거의 빠져나가지 않았어요."});
+  const g = wallGOf(tr);
+  if(g > .45) n.push({ok:false, t:"벽이 얇거나 열이 잘 이동하는 재료라서 옆으로 열이 많이 빠져나갔어요."});
+  else if(g > .25) n.push({ok:false, t:"옆쪽 벽으로 열이 조금 빠져나갔어요."});
+  else n.push({ok:true, t:"두껍게 감싼 벽이 열의 이동을 잘 막았어요."});
+  if((tr.inner||[]).some(id => byId[id].R >= 0.5)) n.push({ok:true, t:"고구마를 직접 감싸서 열이 덜 빠져나갔어요."});
+  return n;
+}
+function xsecSVG(cfg, heat){
+  const p = "x"+(uid++)+"_";
+  const W = 420, H = 330;
+  let parts = [];
+  const cx = W/2;
+  const baseW = 190, baseH = 120, bottomY = 290;
+  const cWall = cfg.container === "styro" ? 22 : 12;
+  const LT = 20;
+  const n = cfg.layers.length;
+  // 바깥 재료부터 그리기
+  for(let i = n-1; i >= 0; i--){
+    const e = cWall + LT*(i+1);
+    const w = baseW + 2*e, h = baseH + e;
+    parts.push(`<rect x="${cx-w/2}" y="${bottomY-h}" width="${w}" height="${h}" rx="10" fill="url(#${p}${cfg.layers[i]})" stroke="#6F7C89" stroke-width="1.2"/>`);
+  }
+  if(cfg.container){
+    const w = baseW + 2*cWall, h = baseH + cWall;
+    parts.push(`<rect x="${cx-w/2}" y="${bottomY-h}" width="${w}" height="${h}" rx="8" fill="url(#${p}${cfg.container})" stroke="#56626F" stroke-width="1.4"/>`);
+  }
+  // 안쪽 공간
+  parts.push(`<rect x="${cx-baseW/2}" y="${bottomY-baseH-cWall}" width="${baseW}" height="${baseH}" rx="4" fill="#FFF7EE"/>`);
+  const inner = cfg.inner || [];
+  const ps = 1.15 - 0.12*inner.length, py = bottomY - cWall - (inner.length ? 56 : 48);
+  const BODY = "M-62 4 C-60 -22 -20 -30 14 -27 C44 -24 66 -12 66 2 C66 18 40 30 6 30 C-30 30 -64 26 -62 4 Z";
+  const startLen = parts.length;
+  if(!inner.length){ parts.push(potatoPath(cx, py, ps)); }
+  else {
+    // 고구마를 재료로 이불처럼 돌돌 감싼 모습: 안쪽 재료는 양 끝이 살짝 보이고, 바깥 재료는 더 두툼하게
+    const g0 = `translate(${cx} ${py}) rotate(-10) scale(${ps})`;
+    inner.forEach((id, i) => {
+      const k = inner.length - 1 - i;            // 바깥으로 갈수록 0
+      const sx = 1.1 + 0.17*k, sy = 1.3 + 0.16*i;
+      parts.push(`<g transform="${g0} scale(${sx} ${sy})">
+        <path d="${BODY}" fill="url(#${p}${id})" stroke="#5E6A76" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+        <path d="M-34 -25 C-44 -6 -44 14 -32 29 M4 -27 C-6 -6 -6 14 6 30 M38 -20 C30 -4 30 12 40 24" fill="none" stroke="#5E6A76" stroke-opacity=".45" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+      </g>`);
+    });
+    // 고구마 꼭지만 살짝 보이게
+    parts.push(`<g transform="${g0}"><path d="M70 0 C78 -2 84 -6 90 -12" stroke="#5E2238" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>`);
+  }
+  const potatoParts = parts.slice(startLen);
+  const outerE = cWall + LT*n;
+  const topY = bottomY - baseH - outerE;
+  const outerW = baseW + 2*outerE;
+  const wave = (x, y, len, op) => false ? `<path d="M${x} ${y} q8 -10 0 -20 q-8 -10 0 -20 ${len>40?"q8 -10 0 -20":""}" stroke="#D9482B" stroke-width="4" fill="none" stroke-linecap="round" opacity="${op}"/>` : "";
+  if(false && cfg.container){
+    const g = wallGOf(cfg), op = g > .45 ? .9 : g > .25 ? .45 : 0;
+    if(op){
+      const ly = bottomY - (baseH+outerE)/2 - 10, lx = cx-outerW/2-4, rx = cx+outerW/2+4;
+      [ly-26, ly+10].forEach(yy => {
+        parts.push(`<path d="M${lx} ${yy} q-7 -8 -14 0 q-7 8 -14 0" stroke="#D9482B" stroke-width="4" fill="none" stroke-linecap="round" opacity="${op}"/>`);
+        parts.push(`<path d="M${rx} ${yy} q7 -8 14 0 q7 8 14 0" stroke="#D9482B" stroke-width="4" fill="none" stroke-linecap="round" opacity="${op}"/>`);
+      });
+    }
+  }
+  if(!cfg.container){
+    // 아직 통을 고르지 않음
+  } else if(cfg.lid === "lid" || cfg.lid === "seal"){
+    // 장치 위쪽 덮기
+    parts.push(`<rect x="${cx-outerW/2}" y="${topY-4}" width="${outerW}" height="${bottomY-baseH-cWall-(topY-4)}" fill="none"/>`);
+    parts.push(`<rect x="${cx-outerW/2-6}" y="${topY-16}" width="${outerW+12}" height="16" rx="5" fill="#4F6274"/>`);
+    if(cfg.lid === "seal"){
+      parts.push(`<rect x="${cx-outerW/2-10}" y="${topY-20}" width="34" height="26" rx="3" fill="#F2D15A" opacity=".92"/>`);
+      parts.push(`<rect x="${cx+outerW/2-24}" y="${topY-20}" width="34" height="26" rx="3" fill="#F2D15A" opacity=".92"/>`);
+    } else {
+      parts.push(wave(cx-outerW/2-2, topY-18, 40, .7));
+      parts.push(wave(cx+outerW/2+2, topY-18, 40, .7));
+    }
+    // 뚜껑 아래 공간
+    parts.push(`<rect x="${cx-baseW/2}" y="${topY}" width="${baseW}" height="${bottomY-baseH-cWall-topY}" fill="#FFF7EE"/>`);
+  } else {
+    // 뚜껑 없음: 위가 뚫려 있음
+    parts.push(`<rect x="${cx-baseW/2}" y="${topY}" width="${baseW}" height="${bottomY-baseH-cWall-topY+2}" fill="#FFF7EE"/>`);
+    parts.push(wave(cx-40, topY-6, 60, .9));
+    parts.push(wave(cx, topY-14, 60, .9));
+    parts.push(wave(cx+40, topY-6, 60, .9));
+  }
+  if(!cfg.container){
+    parts = [`<rect x="${cx-baseW/2}" y="${bottomY-baseH-12}" width="${baseW}" height="${baseH}" rx="6" fill="none" stroke="#9AA6B2" stroke-width="2" stroke-dasharray="8 6"/>`, ...potatoParts];
+  }
+  // 바닥선
+  parts.push(`<path d="M20 ${bottomY+1} H${W-20}" stroke="#9AA6B2" stroke-width="2"/>`);
+  const minY = Math.max(0, cfg.container ? topY - 26 : bottomY - baseH - 26), vh = bottomY + 16 - minY;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${minY} ${W} ${vh}" width="${W}" height="${vh}">${patDefs(p)}<rect width="${W}" height="${H}" fill="#F7FAFC"/>${parts.join("")}</svg>`;
+}
+function svgToDataURL(svg){ return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }
+
+/* ---------- 그래프 ---------- */
+const COL = {bare:"#8A96A3", t1:"#E99A2C", t2:"#C63A22"};
+function seriesFor(upToTrial){
+  const s = [{label:"그냥 둔 고구마", color:COL.bare, dash:[8,7], tau:TAU_BARE}];
+  if(upToTrial >= 0 && S.trials[0].container) s.push({label:"1차 장치", color:COL.t1, dash: upToTrial>=1 ? [3,0] : [], tau:tauOf(S.trials[0]), width: upToTrial>=1 ? 4 : 5});
+  if(upToTrial >= 1 && S.trials[1].container) s.push({label:"2차 장치", color:COL.t2, dash:[], tau:tauOf(S.trials[1]), width:5});
+  return s;
+}
+function drawChart(ctx, x, y, w, h, series, upto, font){
+  const F = font || '"Noto Sans KR", sans-serif';
+  const pl = 64, pr = 185, pt = 20, pb = 52;
+  const gx = x+pl, gy = y+pt, gw = w-pl-pr, gh = h-pt-pb;
+  const ymin = 10, ymax = 90;
+  const X = t => gx + gw*t/DUR;
+  const Y = v => gy + gh*(1-(v-ymin)/(ymax-ymin));
+  ctx.save();
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, y, w, h);
+  ctx.lineWidth = 1;
+  ctx.font = `19px ${F}`;
+  ctx.textBaseline = "middle";
+  for(let v = 10; v <= 90; v += 10){
+    ctx.strokeStyle = v === 10 ? "#9AA6B2" : "#E6EBF0";
+    ctx.beginPath(); ctx.moveTo(gx, Y(v)); ctx.lineTo(gx+gw, Y(v)); ctx.stroke();
+    ctx.fillStyle = "#1E2935"; ctx.textAlign = "right"; ctx.fillText(v+"°C", gx-8, Y(v));
+  }
+  ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for(let t = 0; t <= DUR; t += 5){
+    ctx.strokeStyle = t === 0 ? "#9AA6B2" : "#EEF2F5";
+    ctx.beginPath(); ctx.moveTo(X(t), gy); ctx.lineTo(X(t), gy+gh); ctx.stroke();
+    ctx.fillStyle = "#1E2935"; ctx.fillText(t+"분", X(t), gy+gh+8);
+  }
+  // 교실 온도
+  ctx.setLineDash([2,5]); ctx.strokeStyle = "#2F6FB5"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx, Y(TA)); ctx.lineTo(gx+gw, Y(TA)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#2F6FB5"; ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.font = `17px ${F}`;
+  ctx.fillText("교실 온도 "+TA+"°C", gx+6, Y(TA)-3);
+  // 선
+  const ends = [];
+  series.forEach(s => {
+    ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 4; ctx.setLineDash(s.dash || []); ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.beginPath();
+    const steps = 120;
+    for(let i = 0; i <= steps; i++){
+      const t = upto*i/steps;
+      const px = X(t), py = Y(tempAt(s.tau, t));
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    const v = tempAt(s.tau, upto);
+    ctx.fillStyle = s.color; ctx.beginPath(); ctx.arc(X(upto), Y(v), 6, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    ends.push({y:Y(v), v, s});
+  });
+  // 끝점 이름표 (겹치지 않게)
+  ends.sort((a,b) => a.y-b.y);
+  const gap = 54;
+  for(let i = 1; i < ends.length; i++) if(ends[i].y - ends[i-1].y < gap) ends[i].y = ends[i-1].y + gap;
+  const over = ends.length ? ends[ends.length-1].y - (gy+gh) : 0;
+  if(over > 0) ends.forEach(e => e.y -= over);
+  const lx = gx + gw + 14;
+  ends.forEach(e => {
+    ctx.fillStyle = e.s.color; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = `22px "Jua", sans-serif`; ctx.fillText(e.s.label, lx, e.y-13);
+    ctx.font = `27px "Jua", sans-serif`; ctx.fillText(fmt(e.v)+"°C", lx, e.y+14);
+  });
+  ctx.restore();
+}
+function paintChart(canvas, series, upto){
+  const box = canvas.parentElement;
+  const fit = box.classList.contains("fitbox") && document.body.classList.contains("fit");
+  const W = Math.max(320, box.clientWidth - 16);
+  const H = fit ? Math.max(220, box.clientHeight - 16) : Math.round(W*420/900);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(canvas.width !== Math.round(W*dpr) || canvas.height !== Math.round(H*dpr)){
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    canvas.style.width = W+"px"; canvas.style.height = H+"px";
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawChart(ctx, 0, 0, W, H, series, upto);
+}
+
+/* ---------- 랭킹 ---------- */
+let bestCache = null;
+function bestDevice(){
+  if(bestCache) return bestCache;
+  const innerSets = [[]]; INNERS.forEach((x,i) => { innerSets.push([x.id]); INNERS.slice(i+1).forEach(y => innerSets.push([x.id,y.id])); });
+  const L = LAYERS.map(x => x.id), layerSets = [[]];
+  L.forEach((x,i) => { layerSets.push([x]); L.slice(i+1).forEach((y,j) => { layerSets.push([x,y]); L.slice(i+j+2).forEach(z => layerSets.push([x,y,z])); }); });
+  let best = null; const all = [];
+  CONTAINERS.forEach(c => innerSets.forEach(inner => layerSets.forEach(layers => LIDS.forEach(l => {
+    const cfg = {container:c.id, inner, layers, lid:l.id};
+    const cost = costOf(cfg); if(cost > BUDGET) return;
+    const t = tauOf(cfg); if(!best || t > best.tau) best = {cfg, tau:t};
+    all.push({cost, temp: finalOf(t)});
+  }))));
+  // 코인 12개를 모두 쓴 장치들의 온도 분포
+  best.full = all.filter(a => a.cost === BUDGET).map(a => a.temp).sort((a,b) => b - a);
+  const at = p => best.full[Math.min(best.full.length-1, Math.floor(p * best.full.length))];
+  best.q = [at(.10), at(.25), at(.50), at(.90)];
+  best.qs = {top25: at(.25), mid: at(.50), low25: at(.75)};
+  best.cheap5 = Math.min(...all.filter(a => a.temp >= best.q[0]).map(a => a.cost));
+  bestCache = best;
+  return best;
+}
+function variantsOf(base){
+  const v = [], cp = () => JSON.parse(JSON.stringify(base));
+  const add = (name, cfg) => { if(costOf(cfg) <= BUDGET) v.push({name, tau:tauOf(cfg)}); };
+  if(base.container !== "styro"){ const c = cp(); c.container = "styro"; add("통을 스티로폼 상자로 바꾼 경우", c); }
+  if(base.lid !== "seal"){ const c = cp(); c.lid = "seal"; add("뚜껑 틈을 막은 경우", c); }
+  if(base.lid !== "none"){ const c = cp(); c.lid = "none"; add("뚜껑을 없앤 경우", c); }
+  if(!base.layers.includes("cotton") && base.layers.length < MAXLAYERS){ const c = cp(); c.layers.push("cotton"); add("통을 솜으로 한 겹 더 감싼 경우", c); }
+  if(base.layers.length){ const c = cp(); c.layers = []; add("통을 감싼 재료를 모두 뺀 경우", c); }
+  if(!base.inner.includes("towel") && base.inner.length < MAXINNER){ const c = cp(); c.inner.push("towel"); add("고구마를 수건으로 감싼 경우", c); }
+  if(base.container !== "metal"){ const c = cp(); c.container = "metal"; add("통을 쇠 통으로 바꾼 경우", c); }
+  return v;
+}
+function rankItems(upToTrial){
+  const base = S.trials[upToTrial];
+  const items = variantsOf(base);
+  const bd = bestDevice();
+  items.forEach(it => { it.temp = finalOf(it.tau); it.kind = "var"; });
+  items.push({name:"그냥 둔 고구마", temp:finalOf(TAU_BARE)});
+  items.push({name:`코인 ${BUDGET}개 최고 장치`, temp:finalOf(bd.tau), ref:true, best:true});
+  items.push({name:`코인 ${BUDGET}개 장치 상위 25%`, temp:bd.qs.top25, ref:true});
+  items.push({name:`코인 ${BUDGET}개 장치 중간`, temp:bd.qs.mid, ref:true});
+  items.push({name:`코인 ${BUDGET}개 장치 하위 25%`, temp:bd.qs.low25, ref:true});
+  for(let i = 0; i <= upToTrial; i++) if(S.trials[i].done) items.push({name:"나의 "+(i+1)+"차 장치 (코인 "+costOf(S.trials[i])+"개)", temp:finalOf(tauOf(S.trials[i])), mine:true});
+  items.sort((a,b) => b.temp - a.temp || (b.mine?1:0) - (a.mine?1:0));
+  return items;
+}
+function rankHTML(upToTrial){
+  const items = rankItems(upToTrial);
+  return `<ol class="rank">${items.map((it,i) => `<li class="${it.mine?"mine":it.ref?"ref":""}">
+    <span class="medal ${i<3?"m"+(i+1):""}">${i+1}</span>
+    <div class="rn">${esc(it.name)} ${it.mine?'<span class="chip me">나</span>':""}</div><div class="bar"><i style="width:${Math.max(4,Math.round(keptOf(it.temp)*100))}%"></i></div>
+    <span class="tv">${fmt(it.temp)}°C</span></li>`).join("")}</ol>
+    <p class="small">모든 순위는 코인 ${BUDGET}개 안에서 만들 수 있는 장치끼리 비교했어요. 파란 줄은 코인 ${BUDGET}개를 모두 쓴 장치 ${bestDevice().full.length.toLocaleString()}가지의 기록이고, 나머지는 내 ${upToTrial+1}차 장치에서 한 가지만 바꿨을 때예요.</p>
+    ${S.trials[upToTrial].done ? `<p class="lead" style="font-size:22px">내 ${upToTrial+1}차 장치는 코인 ${BUDGET}개를 모두 쓴 장치 중 <b>상위 ${topPct(finalOf(tauOf(S.trials[upToTrial])))}%</b>예요.</p>` : ""}`;
+}
+
+/* ---------- 화면 그리기 ---------- */
+const STEPS = [["mat",0,"1차 재료"],["run",0,"1차 실험"],["report1",0,"1차 보고서"],["mat",1,"2차 재료"],["run",1,"2차 실험"],["final",1,"최종 보고서"]];
+function stepIndex(){ const st = S.step === "intro2" ? "mat" : S.step; return STEPS.findIndex(s => s[0] === st && s[1] === S.ti); }
+function renderTop(){
+  const el = $("#top");
+  if(S.step === "start" || S.step === "intro"){ el.innerHTML = ""; return; }
+  const cur = stepIndex();
+  el.innerHTML = `<div class="topbar"><div class="in">
+    <div class="who">${S.cls}반 ${esc(S.name)}</div>
+    <div class="steps">${STEPS.map((s,i) => `<span class="step ${i<cur?"done":i===cur?"now":""}">${s[2]}</span>`).join("")}</div>
+  </div></div>`;
+}
+function go(step, ti){
+  S.step = step; if(ti != null) S.ti = ti;
+  save(); render(); window.scrollTo(0,0);
+}
+function render(){
+  document.body.classList.remove("fit"); repaint = null;
+  renderTop();
+  stopRun();
+  const app = $("#app");
+  try { ({start:viewStart, intro:viewIntro, intro2:viewIntro2, mat:viewMat, design:viewDesign, run:viewRun, report1:viewReport1, final:viewFinal})[S.step](app); }
+  catch(e){
+    app.innerHTML = `<div class="card"><h2>화면을 여는 중에 문제가 생겼어요</h2>
+      <p>아래 버튼을 눌러 처음부터 다시 시작해 주세요.</p>
+      <p class="small">${esc(e && e.message)}</p>
+      <div class="row"><button class="btn" id="reset">처음부터 다시 시작</button></div></div>`;
+    tap($("#reset"), () => { try{localStorage.removeItem(KEY);}catch(_){} saved = null; S = fresh(); go("start"); });
+  }
+}
+
+/* 시작 */
+function viewStart(app){
+  const canResume = saved && saved.name && saved.step && saved.step !== "start";
+  app.innerHTML = `
+  <section class="hero">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="chip hot" style="align-self:flex-start">5학년 2학기 과학 · 3. 열과 우리 생활 · 10-11차시</span>
+      <h1>군고구마 단열 실험실</h1>
+      <p class="muted">갓 구운 군고구마를 30분 동안 따뜻하게 지켜라!</p>
+    </div>
+    <div class="xsec">${xsecSVG({container:"styro", layers:["bubble"], lid:"seal"})}</div>
+  </section>
+  ${canResume ? `<div class="notice row" style="justify-content:space-between">
+     <span><b>${esc(saved.cls)}반 ${esc(saved.name)}</b> 학생이 하던 실험이 있어요.</span>
+     <button class="btn blue" id="resume">이어서 하기</button></div>` : ""}
+  <div class="card">
+    <div class="idrow">
+      <input class="txt" id="cl" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="반" value="${esc(S.cls||"")}"><span class="idlb">반</span>
+      <span class="idlb">이름</span><input class="txt" id="nm" maxlength="12" autocomplete="off" aria-label="이름" value="${esc(S.name)}">
+      <button class="btn" id="go">실험실 들어가기</button>
+    </div>
+    <div class="err" id="err"></div>
+  </div>`;
+  $("#cl").oninput = e => S.cls = e.target.value.replace(/[^0-9]/g, "");
+  $("#nm").oninput = e => S.name = e.target.value.trim();
+  tap($("#go"), () => {
+    S.name = $("#nm").value.trim();
+    S.cls = $("#cl").value.replace(/[^0-9]/g, "");
+    if(!S.cls){ $("#err").textContent = "몇 반인지 숫자로 써 주세요."; return; }
+    if(!S.name){ $("#err").textContent = "이름을 써 주세요."; return; }
+    const keep = {cls:S.cls, name:S.name};
+    S = fresh(); S.cls = keep.cls; S.name = keep.name;
+    saved = null;
+    go("intro");
+    // 키보드를 쓴 뒤라 화면을 새로 불러와서 터치 위치를 깨끗하게 맞춤 (기록은 그대로 이어짐)
+    try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(KEY + "-auto", String(Date.now())); setTimeout(() => location.reload(), 80); } catch(e){}
+  });
+  if(canResume) $("#resume").onclick = () => { S = normalize(saved); saved = null; render(); };
+}
+
+/* 미션 안내 */
+function viewIntro(app){
+  app.innerHTML = `
+  <div class="card" style="gap:18px;padding:28px 32px">
+    <h1>오늘의 활동</h1>
+    <p class="mission">&lt;군고구마를 30분 동안 따뜻하게 지켜라!&gt;</p>
+    <div class="actgrp">
+      <h3 class="actlb">1차 실험</h3>
+      <ol class="acts" start="1">
+        <li data-n="1.">주어진 코인 내에서 단열 장치의 재료들을 고른다.</li>
+        <li data-n="2.">시뮬레이션 실험 결과를 확인한다.</li>
+        <li data-n="3.">실험 결과 보고서를 꼼꼼하게 읽어 본다.</li>
+      </ol>
+    </div>
+    <div class="actgrp">
+      <h3 class="actlb">2차 실험</h3>
+      <ol class="acts" start="4">
+        <li data-n="4.">부족한 점을 보완하여 새롭게 단열 장치를 설계한다.</li>
+        <li data-n="5.">시뮬레이션 후, 최종 보고서를 확인한다.</li>
+        <li data-n="6.">이미지 저장 후 친구들과 공유한다.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn ghost" id="back" type="button">처음 화면</button><button class="btn" id="next" type="button">시작하기</button></div>`;
+  tap($("#back"), () => go("start"));
+  tap($("#next"), () => go("mat", 0));
+}
+
+/* 2차 실험 안내 */
+function viewIntro2(app){
+  const t1 = S.trials[0], f = finalOf(tauOf(t1)), st = starsOf(f);
+  const bad = heatNotes(t1).concat(matFeedback(t1)).filter(n => !n.ok);
+  const best = bestDevice(), bt = finalOf(best.tau), mine = f >= bt;
+  app.innerHTML = `
+  <h2 class="ptitle"><span class="idx">2차</span>실험 준비</h2>
+  <div class="card" style="gap:18px;padding:30px">
+    <div class="row" style="gap:18px"><span class="bignum" style="color:${COL.t1}">1차 장치 ${fmt(f)}°C</span><span class="stars">${starStr(st)}</span><span class="chip">${TITLES[st]}</span></div>
+    <h3>1차 장치에서 부족했던 점</h3>
+    ${bad.length ? `<ul class="biglist no">${bad.map(n => `<li>${n.t}</li>`).join("")}</ul>
+    <p class="lead">부족했던 점을 보완해서 장치를 고치고, 다시 한 번 실험해 봐요.</p>`
+    : `<p class="biglist">크게 부족한 점은 없었어요. 잘 만들었어요!</p>
+    <div class="challenge">
+      <b>도전!</b> 단열 랭킹 1등은 <b>코인 ${BUDGET}개로 만들 수 있는 최고 장치</b>로 <b>${fmt(bt)}°C</b>예요.
+      ${mine ? `1차 장치가 바로 그 최고 장치예요! 이번에는 <b>코인 ${best.cheap5}개만 써서 별 5개</b>를 받는 장치에 도전해 보세요.`
+             : `1차 장치보다 <b>${fmt(Math.round((bt-f)*10)/10)}°C</b> 더 따뜻해요. 이 기록에 도전해 보세요!`}
+    </div>`}
+    <p class="lead">2차 실험에서는 재료를 고른 까닭 대신 <b>1차 실험에 비해 바뀐 점</b>을 써요.</p>
+  </div>
+  <div class="navrow"><button class="btn ghost" id="back">1차 보고서 다시 보기</button><button class="btn" id="next">2차 재료 고르러 가기</button></div>`;
+  tap($("#back"), () => go("report1", 0));
+  tap($("#next"), () => go("mat", 1));
+}
+
+/* 재료 고르기 */
+function reasonKeys(tr){
+  const keys = [];
+  if(tr.container) keys.push(["c:"+tr.container, byId[tr.container].name]);
+  (tr.inner||[]).forEach(id => keys.push(["i:"+id, byId[id].name+"(고구마 감싸기)"]));
+  [...new Set(tr.layers)].forEach(id => keys.push(["l:"+id, byId[id].name]));
+  if(tr.lid) keys.push(["lid", byId[tr.lid].name]);
+  return keys;
+}
+function viewMat(app){
+  const tr = trial();
+  const used = costOf(tr), left = BUDGET - used;
+  const t1 = S.trials[0];
+  const prevNote = S.ti === 1 ? `<div class="notice"><b>1차 결과</b> · 30분 뒤 ${fmt(finalOf(tauOf(t1)))}°C<br><span class="small">1차 때 고른 재료가 그대로 들어 있어요. 바꾸고 싶은 재료를 다시 골라 보세요.</span></div>` : "";
+  const counts = {}; tr.layers.forEach(id => counts[id] = (counts[id]||0)+1);
+  app.innerHTML = `
+  <div class="row" style="justify-content:space-between">
+    <h2 class="ptitle"><span class="idx">${S.ti+1}차</span>재료 고르기</h2>
+    <div class="row"><span class="toperr" id="errTop" aria-live="polite"></span>${S.ti===1?`<button class="btn ghost" id="back">1차 보고서 다시 보기</button>`:""}<button class="btn" id="next">실험하러 가기</button></div>
+  </div>
+  ${prevNote}
+  <div class="matlayout">
+  <aside class="card preview">
+    <h3>미리보기</h3>
+    <div class="memo">${xsecSVG(tr, false)}</div>
+    <ul class="plist">
+      <li><span>통</span><b>${tr.container ? byId[tr.container].name : "아직 안 골랐어요"}</b></li>
+      <li><span>고구마 감싸기</span><b>${tr.inner.length ? tr.inner.map(id => byId[id].name).join(", ") : "없음"}</b></li>
+      <li><span>통 감싸기</span><b>${tr.layers.length ? tr.layers.map(id => byId[id].name).join(", ") : "없음"}</b></li>
+      <li><span>뚜껑</span><b>${tr.lid ? byId[tr.lid].name : "아직 안 골랐어요"}</b></li>
+      <li class="coinrow"><span>코인</span><span class="coins">${Array.from({length:BUDGET},(_,i)=>`<span class="coin ${i<used?"used":""}"></span>`).join("")}</span><b>${used}/${BUDGET}</b></li>
+    </ul>
+  </aside>
+  <div class="picks">
+  <div class="card">
+    <h3>1. 고구마를 담을 통 (1개)</h3>
+    <div class="mgrid">${CONTAINERS.map(m => `
+      <button class="mcard" data-c="${m.id}" aria-pressed="${tr.container===m.id}">
+        <span class="sw">${swatchSVG(m.id)}</span><span class="cost">${m.cost}코인</span>
+        <span class="nm">${m.name}</span><span class="ds">${m.desc}</span></button>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h3>2. 고구마를 감쌀 재료 (최대 ${MAXINNER}개, 한 번 더 누르면 빠져요)</h3>
+    <div class="mgrid">${INNERS.map(m => `
+      <button class="mcard" data-i="${m.id}" aria-pressed="${tr.inner.includes(m.id)}">
+        <span class="sw">${swatchSVG(m.id)}</span><span class="cost">${m.cost}코인</span>
+        <span class="nm">${m.name}</span><span class="ds">${m.desc}</span></button>`).join("")}</div>
+    <p class="small">${tr.inner.length ? "고구마를 감싸는 순서: 고구마 → " + tr.inner.map(id => byId[id].name).join(" → ") : "고구마를 감싸지 않아도 괜찮아요."}</p>
+  </div>
+  <div class="card">
+    <h3>3. 통을 감쌀 재료 (최대 ${MAXLAYERS}개, 한 번 더 누르면 빠져요)</h3>
+    <div class="mgrid">${LAYERS.map(m => `
+      <button class="mcard" data-l="${m.id}" aria-pressed="${!!counts[m.id]}">
+        <span class="sw">${swatchSVG(m.id)}</span><span class="cost">${m.cost}코인</span>${counts[m.id]?`<span class="cnt">${tr.layers.indexOf(m.id)+1}겹째</span>`:""}
+        <span class="nm">${m.name}</span><span class="ds">${m.desc}</span></button>`).join("")}</div>
+    <p class="muted small">${tr.layers.length ? "감싸는 순서: 통 → " + tr.layers.map(id => byId[id].name).join(" → ") : "재료 카드를 누르면 통 바깥쪽에 한 겹씩 감싸져요. 안 감싸도 괜찮아요."}</p>
+  </div>
+  <div class="card">
+    <h3>4. 뚜껑</h3>
+    <div class="mgrid">${LIDS.map(m => `
+      <button class="mcard" data-lid="${m.id}" aria-pressed="${tr.lid===m.id}">
+        <span class="cost">${m.cost}코인</span>
+        <span class="nm" style="margin-top:6px">${m.name}</span><span class="ds">${m.desc}</span></button>`).join("")}</div>
+  </div>
+  ${S.ti === 1 ? `<div class="card">
+    <label class="lb" for="chg">5. 1차 실험에 비해 바뀐 점</label>
+    <p class="muted small">무엇을 바꿨는지, 왜 바꿨는지 써요.</p>
+    <textarea class="txt" id="chg" placeholder="예) 뚜껑 틈으로 열이 빠져나가서 테이프로 틈을 막았다. 신문지 대신 솜으로 감쌌다.">${esc(tr.changes)}</textarea>
+  </div>` : `<div class="card">
+    <label class="lb" for="why">5. 이 재료들을 고른 까닭은 무엇인가요?</label>
+    <p class="muted small">고른 재료들이 열의 이동을 어떻게 막을지 생각해서 써요.</p>
+    <textarea class="txt" id="why" placeholder="예) 스티로폼과 솜은 공기가 많이 들어 있어서 열이 잘 이동하지 않을 것 같다. 뚜껑 틈은 테이프로 막아 열이 빠져나가지 않게 한다.">${esc(tr.why)}</textarea>
+  </div>`}
+  </div>
+  </div>
+  `;
+  const flash = msg => { $("#errTop").textContent = msg; };
+  app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+    const id = b.dataset.c, old = tr.container;
+    const delta = byId[id].cost - (old ? byId[old].cost : 0);
+    if(delta > left) return flash("코인이 모자라요");
+    if(old && old !== id){ tr.reasons["c:"+id] = tr.reasons["c:"+id] || ""; delete tr.reasons["c:"+old]; }
+    tr.container = id; save(); keepScroll(() => viewMat(app));
+  });
+  app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+    const id = b.dataset.i;
+    if(tr.inner.includes(id)){ tr.inner = tr.inner.filter(x => x !== id); delete tr.reasons["i:"+id]; save(); return keepScroll(() => viewMat(app)); }
+    if(tr.inner.length >= MAXINNER) return flash(`${MAXINNER}개까지만 고를 수 있어요`);
+    if(byId[id].cost > left) return flash("코인이 모자라요");
+    tr.inner.push(id); save(); keepScroll(() => viewMat(app));
+  });
+  app.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+    const id = b.dataset.l;
+    if(tr.layers.includes(id)){ tr.layers = tr.layers.filter(x => x !== id); delete tr.reasons["l:"+id]; save(); return keepScroll(() => viewMat(app)); }
+    if(tr.layers.length >= MAXLAYERS) return flash(`${MAXLAYERS}개까지만 고를 수 있어요`);
+    if(byId[id].cost > left) return flash("코인이 모자라요");
+    tr.layers.push(id); save(); keepScroll(() => viewMat(app));
+  });
+  app.querySelectorAll("[data-lid]").forEach(b => b.onclick = () => {
+    const id = b.dataset.lid;
+    const delta = byId[id].cost - (tr.lid ? byId[tr.lid].cost : 0);
+    if(delta > left) return flash("코인이 모자라요");
+    if(tr.lid !== id) tr.reasons["lid"] = tr.lid ? "" : (tr.reasons["lid"]||"");
+    tr.lid = id; save(); keepScroll(() => viewMat(app));
+  });
+  if($("#chg")) $("#chg").oninput = e => { tr.changes = e.target.value; save(); };
+  const grow = t => { t.style.height = "auto"; t.style.height = Math.max(190, t.scrollHeight + 4) + "px"; };
+  ["#why", "#chg"].forEach(sel => { const t = $(sel); if(t){ grow(t); t.addEventListener("input", () => grow(t)); } });
+  if($("#why")) $("#why").oninput = e => { tr.why = e.target.value; save(); };
+  if($("#back")) tap($("#back"), () => go("report1", 0));
+  fitMat();
+  setTimeout(fitMat, 300);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(S.step === "mat") fitMat(); });
+  // 글 쓰는 칸을 누르면 그 칸이 오른쪽 목록 가운데로 오게 (키보드에 가려지지 않게)
+  app.querySelectorAll(".picks textarea").forEach(t => t.addEventListener("focus", () => setTimeout(() => { try{ t.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){} }, 350)));
+  tap($("#next"), () => {
+    if($("#why")) tr.why = $("#why").value;
+    if($("#chg")) tr.changes = $("#chg").value;
+    save();
+    const todo = [];
+    if(!tr.container) todo.push("통");
+    if(!tr.lid) todo.push("뚜껑");
+    let short = "";
+    if(S.ti === 1){
+      const n = nchar(tr.changes);
+      if(n === 0) todo.push("바뀐 점"); else if(n < MINCH) short = "바뀐 점을 더 구체적으로 써 주세요";
+    } else {
+      const n = nchar(tr.why);
+      if(n === 0) todo.push("까닭"); else if(n < MINCH) short = "까닭을 더 구체적으로 써 주세요";
+    }
+    if(todo.length){ $("#errTop").textContent = "아직 안 했어요: " + todo.join(", "); return; }
+    if(short){ $("#errTop").textContent = short; return; }
+    $("#modal").innerHTML = `<div class="modal"><div class="card"><h3>잠깐! 실험을 시작할까요?</h3>
+      <p>실험하러 가면 <b>고른 재료를 더 이상 바꿀 수 없어요.</b> 다 골랐는지 한 번 더 확인해 주세요.</p>
+      <div class="navrow"><button class="btn ghost" id="no">더 고칠래요</button><button class="btn" id="yes">실험하러 가기</button></div></div></div>`;
+    tap($("#no"), () => $("#modal").innerHTML = "");
+    tap($("#yes"), () => { $("#modal").innerHTML = ""; tr.locked = true; go("run"); });
+  });
+}
+function keepScroll(fn){
+  const pk = document.querySelector(".picks"), py = pk ? pk.scrollTop : 0, y = window.scrollY;
+  fn();
+  const pk2 = document.querySelector(".picks"); if(pk2) pk2.scrollTop = py;
+  window.scrollTo(0, y);
+}
+// 재료 고르기: 왼쪽 미리보기는 고정, 오른쪽만 스크롤
+function fitMat(){
+  const el = document.querySelector(".matlayout"); if(!el) return;
+  if(window.innerWidth <= 860){ el.style.height = ""; document.body.classList.remove("fit"); return; }
+  document.body.classList.add("fit");
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  el.style.height = Math.max(420, window.innerHeight - top - 16) + "px";
+}
+// 글자를 쓰던 중(키보드가 열린 상태) 버튼을 누르면, 키보드가 닫히며 화면이 움직여 다른 칸이 눌리는 문제를 막기
+// 키보드가 닫힌 뒤 태블릿이 '올라갔던 화면 위치'를 기억해서 터치 자리가 어긋나는 문제 바로잡기:
+// 화면을 1px 내렸다가 다시 올려서 위치를 새로 계산하게 함
+function nudge(){
+  // 지금 보고 있던 위치는 그대로 두고, 2px만 움직였다가 되돌리기
+  const y = window.scrollY, b = document.body, old = b.style.minHeight;
+  b.style.minHeight = (document.documentElement.scrollHeight + 4) + "px";
+  window.scrollTo(0, y + 2);
+  requestAnimationFrame(() => { window.scrollTo(0, y); setTimeout(() => { b.style.minHeight = old; window.scrollTo(0, y); }, 60); });
+}
+function tap(el, fn){
+  if(!el) return;
+  let busy = false;
+  el.addEventListener("pointerdown", e => {
+    const a = document.activeElement;
+    if(busy || !a || a === el || !(a.tagName === "TEXTAREA" || a.tagName === "INPUT")) return;
+    // 키보드가 열린 채로 화면을 바꾸면 태블릿에서 터치 위치가 어긋나요.
+    // 먼저 키보드를 닫고, 닫히는 것이 끝난 뒤에 다음 화면으로 넘어가기
+    busy = true; e.preventDefault();
+    if(a.dispatchEvent) a.dispatchEvent(new Event("input", {bubbles:true}));
+    a.blur();
+    el.disabled = true;
+    const vv = window.visualViewport;
+    let done = false;
+    const go2 = () => { if(done) return; done = true; if(vv) vv.removeEventListener("resize", onvv); el.disabled = false; busy = false; fn(); nudge(); };
+    const onvv = () => setTimeout(go2, 150);
+    if(vv) vv.addEventListener("resize", onvv);
+    setTimeout(go2, 500);
+  });
+  el.addEventListener("click", () => { if(busy) return; fn(); });
+}
+document.addEventListener("focusout", () => setTimeout(() => { if(!typing()){ nudge(); window.dispatchEvent(new Event("resize")); } }, 400));
+// 글자 수 세기(띄어쓰기 빼고): 0 = 안 씀, 1~2 = 너무 짧음, 3 이상 = 통과
+function nchar(t){ return String(t||"").replace(/\s/g, "").length; }
+const MINCH = 3;
+function typing(){ const a = document.activeElement; return !!a && (a.tagName === "TEXTAREA" || a.tagName === "INPUT"); }
+let repaint = null, curM = 0;
+// 한 화면에 딱 맞추기 (태블릿 가로)
+function fitPage(){
+  const el = document.querySelector(".fitpage"); if(!el) return;
+  if(window.innerWidth <= 860 || window.innerHeight < 560){ el.style.height = ""; document.body.classList.remove("fit"); return; }
+  document.body.classList.add("fit");
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  el.style.height = Math.max(480, window.innerHeight - top - 16) + "px";
+}
+window.addEventListener("resize", () => {
+  if(typing()) return;   // 키보드가 열리고 닫힐 때는 화면을 다시 맞추지 않기
+  if(S.step === "mat") fitMat();
+  if(S.step === "design" || S.step === "run"){ fitPage(); if(S.step === "run" && !raf && repaint) repaint(); }
+});
+
+/* 설계하기 */
+function viewDesign(app){
+  const tr = trial();
+  app.innerHTML = `<div class="fitpage">
+  <h2 class="ptitle"><span class="idx">${S.ti+1}차</span>장치 설계하기</h2>
+  <div class="grid2 designgrid grow">
+    <div class="card">
+      <h3>내 장치 그림</h3>
+      <div class="memo pic grow">${xsecSVG(tr, false)}</div>
+      <div class="legend">${[tr.container, ...tr.inner, ...new Set(tr.layers)].map(id => `<span><i style="background:${FILL[id]}"></i>${byId[id].name}</span>`).join("")}<span><i style="background:#4F6274"></i>${byId[tr.lid].name}</span></div>
+    </div>
+    <div class="card">
+      <label class="lb" for="desc">장치를 어떻게 만들지 글로 설명해요</label>
+      <textarea class="txt desc grow" id="desc" placeholder="예) 스티로폼 상자에 고구마를 넣고 뽁뽁이로 감싼다. 뚜껑 틈은 테이프로 막는다.">${esc(trial().desc)}</textarea>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn ghost" id="back">재료 다시 고르기</button><span class="err" id="err"></span><button class="btn" id="next">실험하러 가기</button></div></div>`;
+  fitPage();
+  $("#desc").oninput = e => { tr.desc = e.target.value; save(); };
+  tap($("#back"), () => go("mat"));
+  tap($("#next"), () => {
+    tr.desc = $("#desc").value; save();
+    if(nchar(tr.desc) === 0) return $("#err").textContent = "장치를 어떻게 만들지 글로 설명해 주세요.";
+    if(nchar(tr.desc) < MINCH) return $("#err").textContent = "설명을 더 구체적으로 써 주세요.";
+    $("#modal").innerHTML = `<div class="modal"><div class="card"><h3>잠깐! 실험을 시작할까요?</h3>
+      <p>실험하러 가면 <b>재료와 설계를 더 이상 고칠 수 없어요.</b> 다 고쳤는지 한 번 더 확인해 주세요.</p>
+      <div class="navrow"><button class="btn ghost" id="no">더 고칠래요</button><button class="btn" id="yes">실험하러 가기</button></div></div></div>`;
+    tap($("#no"), () => $("#modal").innerHTML = "");
+    tap($("#yes"), () => { $("#modal").innerHTML = ""; tr.locked = true; go("run"); });
+  });
+}
+function setupPad(cv, initial, onChange){
+  const ctx = cv.getContext("2d");
+  let color = "#1E2935", size = 4, eraser = false, drawing = false, last = null;
+  if(initial){ const im = new Image(); im.onload = () => ctx.drawImage(im,0,0,cv.width,cv.height); im.src = initial; }
+  const pos = e => { const r = cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height}; };
+  cv.addEventListener("pointerdown", e => { drawing = true; last = pos(e); try{cv.setPointerCapture(e.pointerId);}catch(_){} dot(last); e.preventDefault(); });
+  cv.addEventListener("pointermove", e => { if(!drawing) return; const p = pos(e); line(last,p); last = p; e.preventDefault(); });
+  const end = () => { if(!drawing) return; drawing = false; onChange(cv.toDataURL("image/png")); };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", end);
+  function stroke(){ ctx.globalCompositeOperation = eraser ? "destination-out" : "source-over"; ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = eraser ? 34 : size; ctx.lineCap = "round"; ctx.lineJoin = "round"; }
+  function dot(p){ stroke(); ctx.beginPath(); ctx.arc(p.x,p.y,ctx.lineWidth/2,0,Math.PI*2); ctx.fill(); }
+  function line(a,b){ stroke(); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+  const tools = document.getElementById("tools");
+  tools.querySelectorAll("[data-color]").forEach(b => b.onclick = () => { color = b.dataset.color; eraser = false; tools.querySelectorAll("[data-color],[data-eraser]").forEach(x => x.setAttribute("aria-pressed", x===b)); });
+  tools.querySelectorAll("[data-size]").forEach(b => b.onclick = () => { size = +b.dataset.size; tools.querySelectorAll("[data-size]").forEach(x => x.setAttribute("aria-pressed", x===b)); });
+  tools.querySelector("[data-eraser]").onclick = e => { eraser = true; tools.querySelectorAll("[data-color],[data-eraser]").forEach(x => x.setAttribute("aria-pressed", x===e.currentTarget)); };
+  document.getElementById("clear").onclick = () => { ctx.clearRect(0,0,cv.width,cv.height); onChange(null); };
+}
+
+/* 실험하기 */
+let raf = null;
+function stopRun(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+function benchHTML(id, title, color){
+  return `<div class="bench"><div class="bl"><h3 style="color:${color}">${title}</h3><div class="tval" id="tv${id}" style="color:${color}">${T0}.0°C</div></div>
+    <svg viewBox="0 0 240 150" aria-hidden="true"><defs><radialGradient id="g${id}"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".9"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient></defs>
+      <circle id="glow${id}" cx="120" cy="92" r="92" fill="url(#g${id})" opacity="1"/>
+      <g id="steam${id}" opacity="1" stroke="#B8C4CF" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M90 50 q10 -12 0 -24 q-10 -12 0 -24"/><path d="M120 44 q10 -12 0 -24 q-10 -12 0 -24"/><path d="M150 50 q10 -12 0 -24 q-10 -12 0 -24"/></g>
+      ${potatoPath(120, 96, 1.2)}</svg>
+    <div class="thermo"><div class="fill" id="th${id}" style="height:100%"></div></div></div>`;
+}
+function viewRun(app){
+  const tr = trial();
+  const isT2 = S.ti === 1;
+  app.innerHTML = `<div class="fitpage">
+  <div class="row" style="justify-content:space-between">
+    <h2 class="ptitle"><span class="idx">${S.ti+1}차</span>실험 · 30분 지켜보기</h2>
+    <div class="clock" id="clock">0분 / ${DUR}분</div>
+  </div>
+  <div class="card predrow">
+    <div><label class="lb predlb" for="pred">예상해 봐요</label><div class="small">처음 ${T0}°C · 교실 ${TA}°C${tr.done?" · 실험이 끝나서 바꿀 수 없어요":""}</div></div>
+    <span class="bignum" id="pv">${tr.predict}°C</span>
+    <input type="range" class="slider" id="pred" min="${TA}" max="${T0}" step="1" value="${tr.predict}" ${tr.done?"disabled":""}>
+    <button class="btn blue" id="start">${tr.done?"다시 보기":"실험 시작"}</button>
+  </div>
+  <div class="runmain grow">
+  <div class="benches">
+    ${benchHTML("b","그냥 둔 고구마", "#5A6777")}
+    ${isT2 ? benchHTML("c","1차 장치", COL.t1) : ""}
+    ${benchHTML("a", (S.ti+1)+"차 장치", isT2?COL.t2:COL.t1)}
+  </div>
+  <div class="chartbox fitbox"><canvas id="chart"></canvas></div>
+  </div>
+  <button class="btn big" id="next" ${tr.done?"":"disabled"}>${isT2?"최종 보고서 보기":"1차 보고서 보기"}</button></div>`;
+  fitPage();
+  const series = seriesFor(S.ti);
+  const tauA = tauOf(tr), tauC = tauOf(S.trials[0]);
+  const cv = $("#chart");
+  const show = m => {
+    curM = m;
+    paintChart(cv, series, m);
+    $("#clock").textContent = Math.floor(m)+"분 / "+DUR+"분";
+    const upd = (id, tau) => {
+      const v = tempAt(tau, m), k = keptOf(v);
+      const el = $("#tv"+id); if(!el) return;
+      el.textContent = fmt(v)+"°C";
+      $("#th"+id).style.height = Math.max(4, (v-10)/(T0-10)*100)+"%";
+      $("#glow"+id).setAttribute("opacity", Math.max(0, k).toFixed(2));
+      $("#steam"+id).setAttribute("opacity", Math.max(0, (v-45)/(T0-45)).toFixed(2));
+    };
+    upd("a", tauA); upd("b", TAU_BARE); if(isT2) upd("c", tauC);
+  };
+  show(tr.done ? DUR : 0);
+  repaint = () => show(curM);
+  $("#pred").oninput = e => { tr.predict = +e.target.value; $("#pv").textContent = tr.predict+"°C"; save(); };
+  $("#start").onclick = () => {
+    stopRun();
+    $("#start").disabled = true; $("#pred").disabled = true;
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ms = reduce ? 1 : 10000; const t0 = performance.now();
+    const tick = now => {
+      const m = Math.min(DUR, (now-t0)/ms*DUR);
+      show(m);
+      if(m < DUR){ raf = requestAnimationFrame(tick); }
+      else { raf = null; tr.done = true; save(); $("#start").disabled = false; $("#start").textContent = "다시 보기"; $("#next").disabled = false; }
+    };
+    raf = requestAnimationFrame(tick);
+  };
+  tap($("#next"), () => isT2 ? go("final", 1) : go("report1", 0));
+}
+
+/* 보고서 조각 */
+function materialsListHTML(tr, withReasons){
+  const keys = reasonKeys(tr);
+  return `<ul class="mlist">${keys.map(([k,nm]) => {
+    const id = k === "lid" ? null : k.split(":")[1];
+    return `<li><span class="sw">${id ? swatchSVG(id) : `<svg viewBox="0 0 120 64" preserveAspectRatio="none"><rect width="120" height="64" fill="#4F6274"/>${tr.lid==="seal"?'<rect x="0" y="0" width="36" height="64" fill="#F2D15A"/>':""}</svg>`}</span>
+      <div><b>${nm}</b>${withReasons?`<div>${esc(tr.reasons[k])}</div>`:""}</div></li>`; }).join("")}</ul>`;
+}
+function picHTML(tr){ return `<div class="memo">${xsecSVG(tr, false)}</div>`; }
+function gradeHTML(tr, big){
+  const st = starsOf(finalOf(tauOf(tr)));
+  const li = arr => `<ul>${arr.map(n => `<li class="${n.ok?"ok":"no"}">${n.t}</li>`).join("")}</ul>`;
+  return `<div class="grade${big?" big":""}"><b>단열 등급 <span class="stars">${starStr(st)}</span> ${TITLES[st]}</b>${li(heatNotes(tr))}</div>`
+    + (big ? `<div class="grade big"><b>재료별 피드백</b>${li(matFeedback(tr))}</div>` : "");
+}
+function figHTML(tr){ return picHTML(tr) + gradeHTML(tr); }
+function matFeedback(tr){
+  const ids = [tr.container, ...(tr.inner||[]), ...new Set(tr.layers)].filter(Boolean);
+  return ids.map(id => {
+    const m = byId[id];
+    if(m.R >= 1.2) return {ok:true, t:`${m.name}: 공기를 많이 품고 있어서 열의 이동을 잘 막았어요.`};
+    if(m.R >= 0.5) return {ok:true, t:`${m.name}: ${m.okfb || "열의 이동을 조금 막았어요."}`};
+    return {ok:false, t:`${m.name}: ${m.fb || "열의 이동을 거의 막지 못했어요."}`};
+  });
+}
+function resultTilesHTML(tr, label){
+  const f = finalOf(tauOf(tr)), bare = finalOf(TAU_BARE), st = starsOf(f);
+  const pdiff = Math.round((f - tr.predict)*10)/10;
+  return `<div class="tiles">
+    <div class="tile"><span class="k">그냥 둔 고구마</span><span class="v">${fmt(bare)}°C</span></div>
+    <div class="tile main"><span class="k">${label} 장치</span><span class="v">${fmt(f)}°C</span></div>
+    <div class="tile"><span class="k">내 예상</span><span class="v">${tr.predict}°C</span><span class="small muted">실제와 ${Math.abs(pdiff)}°C ${pdiff>=0?"차이 (실제가 더 높음)":"차이 (실제가 더 낮음)"}</span></div>
+    <div class="tile"><span class="k">단열 등급</span><span class="stars">${starStr(st)}</span><span class="small">${TITLES[st]} · 코인 ${BUDGET}개 장치 중 상위 ${topPct(f)}%</span></div>
+  </div>`;
+}
+
+/* 1차 보고서 */
+function viewReport1(app){
+  const tr = S.trials[0];
+  app.innerHTML = `
+  <div class="row" style="justify-content:space-between"><h2 class="ptitle"><span class="idx">1차</span>실험 보고서</h2><span class="chip">${S.cls}반 ${esc(S.name)}</span></div>
+  ${resultTilesHTML(tr, "1차")}
+  <div class="grid2">
+    <div class="card"><h3>실험 결과</h3>${picHTML(tr)}<h3>고른 재료</h3>${materialsListHTML(tr, false)}<h3>고른 까닭</h3><p>${esc(tr.why)}</p></div>
+    <div class="card"><h3>단열 등급과 피드백</h3>${gradeHTML(tr, true)}</div>
+  </div>
+  <div class="card"><h3>온도 변화 그래프</h3><div class="chartbox"><canvas id="chart"></canvas></div></div>
+  <div class="card"><h3>단열 랭킹</h3>${rankHTML(0)}</div>
+  <button class="btn big" id="next">2차 실험 준비하기</button>`;
+  paintChart($("#chart"), seriesFor(0), DUR);
+  $("#next").onclick = () => {
+    if(!S.trials[1].started){
+      const t1 = S.trials[0];
+      S.trials[1] = Object.assign(newTrial(), JSON.parse(JSON.stringify({container:t1.container, inner:t1.inner, layers:t1.layers, lid:t1.lid, desc:t1.desc, drawing:t1.drawing, predict:t1.predict})));
+      S.trials[1].started = true;
+    }
+    go("intro2", 1);
+  };
+}
+
+/* 최종 보고서 */
+function viewFinal(app){
+  const [a, b] = S.trials;
+  const fa = finalOf(tauOf(a)), fb = finalOf(tauOf(b)), bare = finalOf(TAU_BARE);
+  const d = Math.round((fb-fa)*10)/10;
+  const bd = bestDevice(), wasBest = fa >= finalOf(bd.tau);
+  const cheapWin = wasBest && starsOf(fb) === 5 && costOf(b) <= bd.cheap5;
+  app.innerHTML = `
+  <div class="row" style="justify-content:space-between"><h2 class="ptitle"><span class="idx">최종</span>실험 보고서</h2><span class="chip">${S.cls}반 ${esc(S.name)}</span></div>
+  <div class="card">
+    <div class="tiles">
+      <div class="tile"><span class="k">그냥 둔 고구마</span><span class="v" style="color:#5A6777">${fmt(bare)}°C</span></div>
+      <div class="tile"><span class="k" style="color:${COL.t1}">1차 장치</span><span class="v" style="color:${COL.t1}">${fmt(fa)}°C</span><span class="stars">${starStr(starsOf(fa))}</span></div>
+      <div class="tile main"><span class="k" style="color:${COL.t2}">2차 장치</span><span class="v">${fmt(fb)}°C</span><span class="stars">${starStr(starsOf(fb))}</span></div>
+    </div>
+    ${cheapWin ? `<p class="diff" style="color:var(--cool)">도전 성공! 코인 ${costOf(b)}개만 써서 별 5개를 받았어요. 온도는 ${Math.abs(d)}°C ${d<0?"낮지만":"높고"} 코인을 ${costOf(a)-costOf(b)}개 아꼈어요.</p>` : `<p class="diff" style="color:${d>0?"var(--good)":d<0?"var(--hot)":"var(--muted)"}">${d>0?`2차 장치가 ${d}°C 더 따뜻하게 지켰어요!`:d<0?`2차 장치가 ${Math.abs(d)}°C 더 식었어요. 무엇이 달라졌을까요?`:"1차와 2차 결과가 같아요."}</p>`}
+  </div>
+  <div class="card"><h3>온도 변화 그래프</h3><div class="chartbox"><canvas id="chart"></canvas></div></div>
+  <div class="grid2">
+    <div class="card"><h3 style="color:${COL.t1}">1차 장치</h3>${figHTML(a)}<h3>고른 재료</h3>${materialsListHTML(a, false)}<h3>고른 까닭</h3><p>${esc(a.why)}</p></div>
+    <div class="card"><h3 style="color:${COL.t2}">2차 장치</h3>${figHTML(b)}<h3>고른 재료</h3>${materialsListHTML(b, false)}<h3>1차 실험에 비해 바뀐 점</h3><p>${esc(b.changes)}</p></div>
+  </div>
+  <div class="card"><h3>단열 랭킹</h3>${rankHTML(1)}</div>
+  <div class="card">
+    <label class="lb" for="feel">실험을 마치고 알게 된 점</label>
+    <textarea class="txt" id="feel" placeholder="예) 처음에는 신문지가 단열에 효과가 없을 줄 알았는데, 효과가 좋았다.&#10;예) 공기층이 많은 재료들이 단열에 효과적이라는 것을 알았다.">${esc(S.feel)}</textarea>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="card" id="outcard">
+    <h3>보고서 이미지 저장</h3>
+    <p class="muted">알게 된 점을 쓰고 버튼을 누르면 보고서가 한 장의 이미지로 만들어져요. 만들어지면 아래 안내대로 저장해요.</p>
+    <div class="row"><button class="btn" id="make">보고서 이미지 만들기</button></div>
+    <div id="out" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+  <div class="navrow"><span></span><button class="btn ghost" id="restart">처음으로</button></div>`;
+  paintChart($("#chart"), seriesFor(1), DUR);
+  $("#feel").oninput = e => { S.feel = e.target.value; save(); };
+  tap($("#restart"), () => askRestart());
+  tap($("#make"), async () => {
+    S.feel = $("#feel").value; save();
+    if(nchar(S.feel) === 0) return $("#err").textContent = "알게 된 점을 써 주세요.";
+    if(nchar(S.feel) < MINCH) return $("#err").textContent = "알게 된 점을 더 구체적으로 써 주세요.";
+    $("#err").textContent = "";
+    const btn = $("#make"); btn.disabled = true; btn.textContent = "만드는 중…";
+    try {
+      const canvas = await buildReport();
+      const url = canvas.toDataURL("image/png");
+      const out = $("#out");
+      out.innerHTML = `<div class="savehow">
+          <div class="savestep"><span class="sn">1</span>아래 보고서 이미지를 <b>손가락으로 길게 꾹</b> 눌러요.</div>
+          <div class="savestep"><span class="sn">2</span><b>‘이미지 다운로드’</b>를 눌러요.</div>
+        </div>
+        <img class="outimg" alt="완성된 단열 실험 보고서" src="${url}">`;
+      out.scrollIntoView({behavior:"smooth", block:"start"});
+    } catch(e){
+      $("#err").textContent = "이미지를 만들지 못했어요. 한 번 더 눌러 주세요.";
+    }
+    btn.disabled = false; btn.textContent = "보고서 이미지 다시 만들기";
+  });
+}
+
+function askRestart(){
+  $("#modal").innerHTML = `<div class="modal"><div class="card"><h3>처음 화면으로 갈까요?</h3>
+    <p>이 태블릿의 실험 기록이 지워져요. 보고서 이미지를 저장했는지 먼저 확인해 주세요.</p>
+    <div class="navrow"><button class="btn ghost" id="no">취소</button><button class="btn" id="yes">처음으로</button></div></div></div>`;
+  tap($("#no"), () => $("#modal").innerHTML = "");
+  tap($("#yes"), () => { $("#modal").innerHTML = ""; try{localStorage.removeItem(KEY);}catch(e){} saved = null; S = fresh(); go("start"); });
+}
+
+/* ---------- 보고서 이미지 (캔버스) ---------- */
+function loadImg(src){ return new Promise((res, rej) => { if(!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+async function buildReport(){
+  try { await Promise.all([document.fonts.load('30px "Jua"'), document.fonts.load('20px "Noto Sans KR"')]); } catch(e){}
+  const W = 1080, P = 48, CW = W - 2*P;
+  const c = document.createElement("canvas"); c.width = W; c.height = 7000;
+  const g = c.getContext("2d");
+  const bgCanvas = document.createElement("canvas"); bgCanvas.width = W; bgCanvas.height = c.height;
+  const bgc = bgCanvas.getContext("2d");
+  const DF = '"Jua", sans-serif', BF = '"Noto Sans KR", sans-serif';
+  bgc.fillStyle = "#EEF3F7"; bgc.fillRect(0,0,W,c.height);
+  let y = 0;
+  const [a, b] = S.trials;
+  const fa = finalOf(tauOf(a)), fb = finalOf(tauOf(b)), bare = finalOf(TAU_BARE);
+
+  function wrap(text, x, maxW, size, color, font, lh){
+    g.font = `${size}px ${font||BF}`; g.fillStyle = color || "#1E2935"; g.textBaseline = "top"; g.textAlign = "left";
+    const lines = [];
+    String(text||"").split("\n").forEach(par => {
+      let line = "";
+      for(const ch of par){
+        const test = line + ch;
+        if(g.measureText(test).width > maxW && line){ lines.push(line); line = ch; } else line = test;
+      }
+      lines.push(line);
+    });
+    lines.forEach((ln, i) => g.fillText(ln, x, y + i*(lh||size*1.5)));
+    return lines.length*(lh||size*1.5);
+  }
+  function measure(text, maxW, size, font, lh){
+    g.font = `${size}px ${font||BF}`; let n = 0;
+    String(text||"").split("\n").forEach(par => { let line = ""; let cnt = 1;
+      for(const ch of par){ const t = line+ch; if(g.measureText(t).width > maxW && line){ cnt++; line = ch; } else line = t; }
+      n += cnt; });
+    return n*(lh||size*1.5);
+  }
+  function rr(x, yy, w, h, r, fill, stroke, cx){
+    const k = cx || g;
+    k.beginPath(); k.moveTo(x+r,yy); k.arcTo(x+w,yy,x+w,yy+h,r); k.arcTo(x+w,yy+h,x,yy+h,r); k.arcTo(x,yy+h,x,yy,r); k.arcTo(x,yy,x+w,yy,r); k.closePath();
+    if(fill){ k.fillStyle = fill; k.fill(); } if(stroke){ k.strokeStyle = stroke; k.lineWidth = 2; k.stroke(); }
+  }
+  function heading(t){ y += 30; g.font = `34px ${DF}`; g.fillStyle = "#1E2935"; g.textBaseline = "top"; g.textAlign = "left"; g.fillText(t, P, y); y += 50; }
+  // 카드 시작/끝: 높이를 먼저 알 수 없으니 영역을 기록해 두고 나중에 뒤에 깔기
+  const cardStack = [];
+  function cardStart(){ cardStack.push(y); y += 24; }
+  // 카드 배경은 아래 층(bgc)에 그려서, 내용을 다 쓴 뒤 높이에 맞춰 깔기
+  function cardEnd(){ const y0 = cardStack.pop(); y += 24; rr(P, y0, CW, y-y0, 22, "#FFFFFF", "#D3DCE5", bgc); y += 18; }
+
+  // 머리
+  g.fillStyle = "#1E2935"; g.fillRect(0, 0, W, 210);
+  g.fillStyle = "#E99A2C"; g.fillRect(0, 206, W, 8);
+  g.font = `22px ${BF}`; g.fillStyle = "#C9D4DE"; g.textBaseline = "top";
+  g.fillText("5학년 2학기 과학 · 3. 열과 우리 생활 · 온도를 오랫동안 일정하게 유지하는 장치", P, 36);
+  g.font = `56px ${DF}`; g.fillStyle = "#FFFFFF"; g.fillText("군고구마 단열 실험 보고서", P, 76);
+  g.font = `28px ${DF}`; g.fillStyle = "#F6C445"; g.fillText(`${S.cls}반  ${S.name}`, P, 152);
+  g.font = `22px ${BF}`; g.fillStyle = "#C9D4DE"; g.textAlign = "right"; g.fillText(today(), W-P, 158); g.textAlign = "left";
+  y = 240;
+
+  // 미션
+  cardStart();
+  y += wrap(`미션: 갓 구운 ${T0}°C 군고구마를 교실(${TA}°C)에서 ${DUR}분 동안 따뜻하게 지키는 단열 장치 만들기`, P+28, CW-56, 24, "#1E2935", BF, 36);
+  cardEnd();
+
+  // 결과 요약 타일
+  heading("실험 결과");
+  const tiles = [
+    {k:"그냥 둔 고구마", v:bare, c:"#5A6777", s:null},
+    {k:"1차 장치", v:fa, c:COL.t1, s:starsOf(fa), p:a.predict},
+    {k:"2차 장치", v:fb, c:COL.t2, s:starsOf(fb), p:b.predict}
+  ];
+  const tw = (CW - 2*16)/3, th = 200;
+  tiles.forEach((t,i) => {
+    const x = P + i*(tw+16);
+    rr(x, y, tw, th, 20, i===2?"#FFF1EC":"#FFFFFF", i===2?"#F3C6B8":"#D3DCE5");
+    g.textAlign = "left"; g.textBaseline = "top";
+    g.font = `32px ${DF}`; g.fillStyle = t.c; g.fillText(t.k, x+22, y+18);
+    g.font = `58px ${DF}`; g.fillStyle = t.c; g.fillText(fmt(t.v)+"°C", x+22, y+62);
+    if(t.s){ g.font = `30px ${BF}`; g.fillStyle = "#E0A000"; g.fillText(starStr(t.s), x+22, y+128);
+      g.font = `21px ${BF}`; g.fillStyle = "#1E2935"; g.fillText(`예상 ${t.p}°C · ${TITLES[t.s]}`, x+22, y+166); }
+  });
+  y += th + 16;
+  const d = Math.round((fb-fa)*10)/10;
+  const bdv = bestDevice(), win = fa >= finalOf(bdv.tau) && starsOf(fb) === 5 && costOf(b) <= bdv.cheap5;
+  g.font = `28px ${DF}`; g.fillStyle = win?"#2F6FB5":d>0?"#2E8653":d<0?"#D9482B":"#5A6777"; g.textBaseline = "top";
+  g.fillText(win?`도전 성공! 코인 ${costOf(b)}개만 써서 별 5개를 받았어요.`:d>0?`2차 장치가 1차보다 ${d}°C 더 따뜻하게 지켰어요!`:d<0?`2차 장치가 1차보다 ${Math.abs(d)}°C 더 식었어요.`:"1차와 2차 결과가 같아요.", P, y); y += 44;
+
+  // 그래프
+  heading("온도 변화 그래프");
+  rr(P, y, CW, 470, 22, "#FFFFFF", "#D3DCE5");
+  drawChart(g, P+14, y+14, CW-28, 440, seriesFor(1), DUR);
+  y += 470;
+
+  // 차수별 장치
+  const [xa, xb, da, db] = await Promise.all([loadImg(svgToDataURL(xsecSVG(a, false))), loadImg(svgToDataURL(xsecSVG(b, false))), loadImg(a.drawing), loadImg(b.drawing)]);
+  const trialBlock = (tr, n, xs, dr, color) => {
+    y += 30; g.font = `38px ${DF}`; g.fillStyle = color; g.textBaseline = "top"; g.textAlign = "left";
+    g.fillText(`${n}차 장치  ${fmt(finalOf(tauOf(tr)))}°C`, P, y); y += 56;
+    cardStart();
+    const iw = 500, ih = xs ? iw*xs.height/xs.width : iw*330/420, x0 = P+28, rx = x0 + iw + 28, rw = P + CW - 28 - rx;
+    const top = y;
+    if(xs) g.drawImage(xs, x0, y, iw, ih);
+    if(dr) g.drawImage(dr, x0, y, iw, ih);
+    g.strokeStyle = "#D3DCE5"; g.lineWidth = 2; g.strokeRect(x0, y, iw, ih);
+    // 오른쪽: 1차는 고른 까닭, 2차는 바뀐 점
+    g.font = `30px ${DF}`; g.fillStyle = "#1E2935"; g.fillText(n === 1 ? "고른 까닭" : "1차에 비해 바뀐 점", rx, y); y += 48;
+    y += wrap(n === 1 ? tr.why : tr.changes, rx, rw, 27, "#1E2935", BF, 42);
+    y = Math.max(y, top + ih) + 28;
+    g.font = `28px ${DF}`; g.fillStyle = "#1E2935"; g.fillText("고른 재료", x0, y); y += 44;
+    const keys = reasonKeys(tr), colW = (CW - 56 - 24)/2;
+    const itemH = () => 38;
+    for(let i = 0; i < keys.length; i += 2){
+      const rowH = Math.max(itemH(keys[i]), keys[i+1] ? itemH(keys[i+1]) : 0), y0 = y;
+      [keys[i], keys[i+1]].forEach((kk, j) => {
+        if(!kk) return;
+        const [k, nm] = kk, id = k === "lid" ? null : k.split(":")[1], xx = x0 + j*(colW+24);
+        y = y0;
+        g.fillStyle = id ? FILL[id] : "#4F6274"; g.fillRect(xx, y+4, 26, 20); g.strokeStyle = "#9AA6B2"; g.lineWidth = 1; g.strokeRect(xx, y+4, 26, 20);
+        g.font = `25px ${DF}`; g.fillStyle = "#1E2935"; g.textBaseline = "top"; g.fillText(nm, xx+38, y+2); y += 38;
+      });
+      y = y0 + rowH;
+    }
+    cardEnd();
+  };
+  trialBlock(a, 1, xa, da, COL.t1);
+  trialBlock(b, 2, xb, db, COL.t2);
+  heading("실험을 마치고 알게 된 점");
+  cardStart(); y += wrap(S.feel, P+28, CW-56, 25, "#1E2935", BF, 38); cardEnd();
+  y += 10;
+  g.font = `20px ${BF}`; g.fillStyle = "#1E2935"; g.textAlign = "center"; g.fillText("군고구마 단열 실험실 · 가상 실험 결과", W/2, y); g.textAlign = "left";
+  y += 50;
+
+  const out = document.createElement("canvas"); out.width = W; out.height = Math.min(c.height, Math.ceil(y));
+  const og = out.getContext("2d"); og.drawImage(bgCanvas, 0, 0); og.drawImage(c, 0, 0);
+  return out;
+}
+
+render();
+})();
+</script>
+</body>
+</html>
